@@ -17,7 +17,7 @@ Test year 2024 (train 2019–2022, validation 2023).
 | Dammam | 49.2        | 0.976 | 52.6%        | 37.4%           |
 | Qassim | 47.3        | 0.979 | 59.7%        | 29.7%           |
 
-High-error hours are about 3% of the data, so Layer 2 uses SMOTE, class weights and a per-city threshold. Recall is favoured over precision: a false alarm costs a manual check, a missed one costs reserves.
+High-error hours are rare (1.8% to 4.9% of training hours and 5.2% to 11.7% of the 2024 test year, depending on the city), so Layer 2 uses SMOTE, class weights and a per-city threshold. Recall is favoured over precision: a false alarm costs a manual check, a missed one costs reserves.
 
 <p align="center">
   <img src="colab_all_figures/figures/fig3_performance_comparison.png" width="48%">
@@ -26,7 +26,7 @@ High-error hours are about 3% of the data, so Layer 2 uses SMOTE, class weights 
 
 ## Data
 
-Hourly weather from the [Open-Meteo](https://open-meteo.com/) historical API (CC BY 4.0), 2019–2024, for Riyadh, Jeddah, Abha, Dammam and Qassim. Engineered features include a dust proxy (wind speed × dryness), sin/cos wind direction, 1h/3h trends and lagged Layer 1 residuals.
+Hourly weather from the [Open-Meteo](https://open-meteo.com/) historical API (CC BY 4.0), 2019–2024 (six years), for Riyadh, Jeddah, Abha, Dammam and Qassim. Engineered features include a dust proxy (wind speed × dryness), sin/cos wind direction, 1h/3h trends and lagged Layer 1 residuals.
 
 ## Usage
 
